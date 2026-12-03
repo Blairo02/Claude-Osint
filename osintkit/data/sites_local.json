@@ -1,0 +1,30 @@
+{
+  "_info": "Sites extras (além das bases WhatsMyName e Sherlock). Formato: check = URL consultada, url = perfil exibido, {u} = username. Existe se HTTP em e_code e o texto e_string aparece; não existe se HTTP em m_code e m_string aparece.",
+  "sites": [
+    {
+      "name": "Minecraft",
+      "check": "https://api.mojang.com/users/profiles/minecraft/{u}",
+      "url": "https://namemc.com/profile/{u}",
+      "cat": "gaming",
+      "e_code": [200],
+      "e_string": "\"id\"",
+      "m_code": [204, 404],
+      "m_string": "",
+      "regex": "^[A-Za-z0-9_]{3,16}$",
+      "known": ["Notch", "jeb_"]
+    },
+    {
+      "name": "Filmow",
+      "check": "https://filmow.com/usuario/{u}/",
+      "url": "https://filmow.com/usuario/{u}/",
+      "cat": "hobby",
+      "e_code": [200],
+      "e_string": "",
+      "m_code": [404],
+      "m_string": "",
+      "follow": true,
+      "regex": "^[A-Za-z0-9_.-]{2,40}$",
+      "known": ["filmow"]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+requests>=2.25
+rich>=12.0
+phonenumbers>=8.12
+pypdf>=3.0
