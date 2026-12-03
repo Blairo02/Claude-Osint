@@ -225,6 +225,15 @@ def _file_hash(p) -> str | None:
         return None
 
 
+def _git_head(root) -> str:
+    try:
+        r = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True,
+                           text=True, timeout=20)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
 def atualizar(interactive: bool = True) -> int:
     c = ui.console
     ui.section(c, "Atualizar ferramenta e bases")
@@ -234,12 +243,16 @@ def atualizar(interactive: bool = True) -> int:
         req = root / "requirements.txt"
         before = _file_hash(req)
         try:
+            old = _git_head(root)
             with ui.spinner("Baixando a versão mais nova (git pull)..."):
                 out = subprocess.run(["git", "-C", str(root), "pull", "--ff-only"], capture_output=True, text=True,
                                      timeout=180)
             if out.returncode == 0:
-                msg = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else "ok"
-                ui.ok(c, f"Programa: {msg}")
+                new = _git_head(root)
+                if old and old == new:
+                    ui.ok(c, "Programa: já está na versão mais recente")
+                else:
+                    ui.ok(c, f"Programa atualizado ({old or '?'} → {new or '?'})")
             else:
                 code = 1
                 ui.err(c, "git pull falhou: " + (out.stderr.strip().splitlines() or ["erro"])[-1])
