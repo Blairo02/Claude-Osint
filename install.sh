@@ -159,8 +159,9 @@ EOF
 import sys
 sys.path.insert(0, sys.argv[1])
 from osintkit.core import bases
+yes, no = ("\033[32m✓\033[0m", "\033[33m!\033[0m") if sys.stdout.isatty() else ("✓", "!")
 for name, ok, msg in bases.update_all():
-    print(("  \033[32m✓\033[0m " if ok else "  \033[33m!\033[0m ") + name + ": " + msg)
+    print("  " + (yes if ok else no) + " " + name + ": " + msg)
 PYEOF
   fi
 
