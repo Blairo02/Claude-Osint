@@ -214,6 +214,7 @@ No Linux, o comando fica em `~/.local/bin/osint` em vez de `$PREFIX/bin`.
 
 | Problema | Solução |
 |---|---|
+| `curl: command not found` | Termux: `pkg install curl`. Linux: `sudo apt install curl` (ou o equivalente da sua distribuição) |
 | `pkg` falha ou fica lento no Termux | `termux-change-repo` (escolha outro espelho) e `pkg update` |
 | Relatório não aparece na pasta Download | rode `termux-setup-storage` e permita o acesso |
 | Links não abrem no navegador | `pkg install termux-tools` (já vem na maioria das instalações) |
